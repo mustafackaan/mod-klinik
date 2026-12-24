@@ -1,16 +1,4 @@
 ---
-import Temel from '../layouts/Temel.astro';
-import Adimlar from '../components/Adimlar.astro';
-import Kart from '../components/Kart.astro';
-import RandevuBandi from '../components/RandevuBandi.astro';
-import { metinler } from '../i18n/index.js';
-const t = metinler('tr').anasayfa;
+import Anasayfa from '../sayfa-icerik/Anasayfa.astro';
 ---
-<Temel dil="tr" sayfa="anasayfa">
-  <section class="kapsayici bolum">
-    <h1>{t.baslik}</h1>
-    <Kart ikon="takvim" {...t.secenekler.randevu} href="/" />
-    <Adimlar adimlar={t.nasil.adimlar} />
-  </section>
-  <RandevuBandi dil="tr" />
-</Temel>
+<Anasayfa dil="tr" />

@@ -1,0 +1,14 @@
+---
+import Temel from '../layouts/Temel.astro';
+import RandevuBandi from '../components/RandevuBandi.astro';
+import { metinler } from '../i18n/index.js';
+const { dil } = Astro.props;
+const t = metinler(dil).anasayfa;
+---
+<Temel dil={dil} sayfa="anasayfa">
+  <section class="kapsayici bolum">
+    <h1>{t.baslik}</h1>
+    <p class="ikincil">{t.aciklama}</p>
+  </section>
+  <RandevuBandi dil={dil} />
+</Temel>
