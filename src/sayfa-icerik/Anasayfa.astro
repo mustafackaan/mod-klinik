@@ -1,14 +1,62 @@
 ---
 import Temel from '../layouts/Temel.astro';
+import Adimlar from '../components/Adimlar.astro';
+import Buton from '../components/Buton.astro';
+import Kart from '../components/Kart.astro';
 import RandevuBandi from '../components/RandevuBandi.astro';
+import Sembol from '../components/Sembol.astro';
 import { metinler } from '../i18n/index.js';
+import { SAYFALAR } from '../config/site.js';
 const { dil } = Astro.props;
-const t = metinler(dil).anasayfa;
+const { anasayfa: t, ortak } = metinler(dil);
+const randevu = SAYFALAR.randevu[dil];
 ---
 <Temel dil={dil} sayfa="anasayfa">
-  <section class="kapsayici bolum">
-    <h1>{t.baslik}</h1>
-    <p class="ikincil">{t.aciklama}</p>
+  <section class="karsilama" data-olcu="karsilama">
+    <div class="kapsayici grid">
+      <div class="yazi">
+        <h1>{t.baslik}</h1>
+        <p class="ikincil">{t.aciklama}</p>
+        <Buton href={randevu}>{ortak.randevuAl}</Buton>
+      </div>
+      <div class="gorsel"><Sembol dil={dil} /></div>
+    </div>
   </section>
+
+  <section class="bolum gri" aria-labelledby="secenek-baslik" data-olcu="secenekler">
+    <div class="kapsayici">
+      <h2 id="secenek-baslik">{t.secenekler.baslik}</h2>
+      <div class="grid uclu">
+        <Kart ikon="takvim" {...t.secenekler.randevu} href={randevu} />
+        <Kart ikon="kontrol" {...t.secenekler.checkup} href={SAYFALAR.checkup[dil]} />
+        <Kart ikon="mesaj" {...t.secenekler.iletisim} href={`${randevu}#iletisim`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="nasil-baslik" data-olcu="nasil calisir">
+    <div class="kapsayici">
+      <h2 id="nasil-baslik">{t.nasil.baslik}</h2>
+      <Adimlar adimlar={t.nasil.adimlar} />
+    </div>
+  </section>
+
   <RandevuBandi dil={dil} />
 </Temel>
+<style>
+  .karsilama { padding-block: var(--b-48); }
+  .grid { align-items: center; }
+  .yazi p { max-width: var(--satir-olcusu); margin-block: var(--b-24) var(--b-32); }
+  h2 { margin-bottom: var(--b-32); }
+  .uclu { align-items: stretch; }
+  @media (min-width: 768px) {
+    .yazi { grid-column: 1 / span 7; }
+    .gorsel { grid-column: 8 / -1; }
+    .uclu > :global(*) { grid-column: span 4; }
+  }
+  @media (min-width: 1200px) {
+    .karsilama { padding-block: var(--b-64); }
+    .yazi { grid-column: 1 / span 6; }
+    h2 { margin-bottom: var(--b-48); }
+  }
+</style>

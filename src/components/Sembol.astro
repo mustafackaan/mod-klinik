@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import sembol from '../assets/sembol.png';
+import { metinler } from '../i18n/index.js';
+const { dil } = Astro.props;
+---
+<div class="sembol" data-olcu="3d sembol">
+  <Image
+    src={sembol}
+    alt={metinler(dil).ortak.sembolAlt}
+    width={486}
+    height={486}
+    widths={[320, 486, 640, 972]}
+    sizes="(min-width: 1200px) 486px, (min-width: 768px) 38vw, 300px"
+    format="webp"
+    loading="eager"
+    fetchpriority="high"
+  />
+</div>
+<style>
+  .sembol {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  img { width: 100%; height: 100%; }
+  @media (min-width: 768px) { .sembol { max-width: none; } }
+</style>

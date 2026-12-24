@@ -1,5 +1,6 @@
 // Betiklerin ortak tarayıcı açma yardımcısı. Bilgisayardaki Chrome'u kullanır, indirme yapmaz.
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const ADAYLAR = [
@@ -14,4 +15,11 @@ export function tarayiciAc(secenek = {}) {
   const executablePath = ADAYLAR.find((yol) => existsSync(yol));
   if (!executablePath) throw new Error('Chrome bulunamadı. CHROME_YOLU ortam değişkenine yolunu yaz.');
   return puppeteer.launch({ executablePath, headless: true, args: ['--hide-scrollbars'], ...secenek });
+}
+
+// Derlenmiş siteyi (dist) yerelde açar ve hazır olana kadar bekler.
+export async function sunucuAc(port = 4399) {
+  const { preview } = await import('astro');
+  const s = await preview({ root: fileURLToPath(new URL('..', import.meta.url)), server: { port }, logLevel: 'error' });
+  return { adres: `http://localhost:${s.port}`, kapat: () => s.stop() };
 }

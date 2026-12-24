@@ -51,7 +51,7 @@
     }
   },
   "checkup": {
-    "baslik": "Check-up'ın tek ziyarette, sade bir planla.",
+    "baslik": "Check-up’ın tek ziyarette, sade bir planla.",
     "aciklama": "Formunu önceden doldurursun, geldiğinde planın hazır olur. Sonuçların anlaşılır bir özetle telefonuna gelir.",
     "gorselAlt": "Üzerinde nabız çizgisi ve işaretlenmiş maddeler olan bir kontrol listesi çizimi",
     "dahil": {
