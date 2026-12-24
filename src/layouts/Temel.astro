@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/hareket.css';
 import latin from '../fonts/manrope-latin.woff2?url';
 import latinExt from '../fonts/manrope-latin-ext.woff2?url';
 import Govde from './Govde.astro';
@@ -22,6 +23,9 @@ const { baslik, aciklama } = t.seo[sayfa];
     {dil === 'tr' && <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
+    <script>
+      import '../betikler/belirme.js';
+    </script>
   </head>
   <body>
     {sayfa === 'bulunamadi' ? <slot /> : <Govde dil={dil} sayfa={sayfa}><slot /></Govde>}

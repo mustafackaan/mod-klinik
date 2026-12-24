@@ -1,0 +1,23 @@
+/* Hareketler. Hepsi en fazla 300 ms ve yalnızca kullanıcı hareket azaltmayı seçmediyse çalışır. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sayfalar arası yumuşak geçiş. Desteklemeyen tarayıcı normal geçer. */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--sure); }
+  .header { view-transition-name: header; }
+
+  /* "bekliyor" sınıfını betikler/belirme.js yalnızca ekranın altında kalanlara ekler.
+     Betik çalışmazsa içerik zaten görünür. */
+  .belirir { transition: opacity var(--sure-uzun) var(--egri), translate var(--sure-uzun) var(--egri); }
+  .belirir.bekliyor { opacity: 0; translate: 0 var(--b-16); }
+
+  details[data-dil-menusu][open] ul, [data-acik] nav { animation: asagi-ac var(--sure) var(--egri); }
+  @keyframes asagi-ac { from { opacity: 0; translate: 0 calc(-1 * var(--b-8)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-group(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .kart:hover, .buton:active { transform: none !important; }
+}
