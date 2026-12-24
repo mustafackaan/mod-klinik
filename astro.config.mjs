@@ -8,6 +8,7 @@ const gelistirmeSayfalari = {
     'astro:config:setup': ({ command, injectRoute }) => {
       if (command !== 'dev') return;
       injectRoute({ pattern: '/dev/sembol', entrypoint: './src/dev/sembol.astro' });
+      injectRoute({ pattern: '/dev/paylasim', entrypoint: './src/dev/paylasim.astro' });
     },
   },
 };

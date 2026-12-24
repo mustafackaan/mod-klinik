@@ -6,6 +6,7 @@ import '../styles/hareket.css';
 import latin from '../fonts/manrope-latin.woff2?url';
 import latinExt from '../fonts/manrope-latin-ext.woff2?url';
 import Govde from './Govde.astro';
+import Seo from '../components/Seo.astro';
 import { metinler } from '../i18n/index.js';
 // dil: 'tr' | 'en'. sayfa: config/site.js içindeki sayfa anahtarı.
 const { dil, sayfa } = Astro.props;
@@ -19,9 +20,12 @@ const { baslik, aciklama } = t.seo[sayfa];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{baslik}</title>
     <meta name="description" content={aciklama} />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
     {dil === 'tr' && <link rel="preload" href={latinExt} as="font" type="font/woff2" crossorigin />}
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {sayfa !== 'bulunamadi' && <Seo dil={dil} sayfa={sayfa} />}
     <slot name="head" />
     <script>
       import '../betikler/belirme.js';

@@ -1,0 +1,38 @@
+---
+// Geliştirme aracı: 1200x630 paylaşım görselleri. `npm run paylasim` bunların resmini çeker.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import { Image } from 'astro:assets';
+import sembol from '../assets/sembol.png';
+import { metinler } from '../i18n/index.js';
+import { DILLER, ISIM } from '../config/site.js';
+---
+<!doctype html>
+<html lang="tr">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Paylaşım görselleri</title></head>
+  <body>
+    {DILLER.map((dil) => (
+      <div class="kare" data-paylasim={dil} lang={dil}>
+        <div>
+          <p class="isim">{ISIM[dil]}</p>
+          <p class="baslik">{metinler(dil).anasayfa.baslik}</p>
+        </div>
+        <Image src={sembol} alt="" width={486} height={486} loading="eager" />
+      </div>
+    ))}
+    <style>
+      .kare {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        padding: var(--b-64);
+        background: var(--acik-gri);
+      }
+      .isim { font: var(--h2); }
+      .baslik { max-width: 560px; margin-top: var(--b-24); font: 800 64px/70px var(--font); letter-spacing: -0.03em; text-wrap: balance; }
+    </style>
+  </body>
+</html>

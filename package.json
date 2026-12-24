@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "sembol-png": "node araclar/sembol-png.mjs",
     "test": "node --test testler/*.test.js",
-    "test:form": "node araclar/form-testi.mjs"
+    "test:form": "node araclar/form-testi.mjs",
+    "paylasim": "node araclar/paylasim.mjs"
   },
   "dependencies": {
     "astro": "^6.4.8",

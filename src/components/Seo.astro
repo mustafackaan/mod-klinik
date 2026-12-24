@@ -1,0 +1,49 @@
+---
+import { metinler } from '../i18n/index.js';
+import { DILLER, ISIM, SAYFALAR, SITE_URL } from '../config/site.js';
+const { dil, sayfa } = Astro.props;
+const t = metinler(dil);
+const { baslik, aciklama } = t.seo[sayfa];
+const tam = (yol) => SITE_URL + yol;
+const adresler = SAYFALAR[sayfa];
+const adres = tam(adresler[dil]);
+const gorsel = tam(`/paylasim-${dil}.jpg`);
+const anaAdres = tam(SAYFALAR.anasayfa[dil]);
+
+// Klinik kurgusal olduğu için MedicalClinic işaretlemesi yok (bkz. SORULAR.md)
+const veri = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${anaAdres}#site`, url: anaAdres, name: ISIM[dil], description: t.footer.kurgusal, inLanguage: dil },
+    { '@type': 'WebPage', '@id': `${adres}#sayfa`, url: adres, name: baslik, description: aciklama, inLanguage: dil, isPartOf: { '@id': `${anaAdres}#site` }, primaryImageOfPage: gorsel },
+    ...(sayfa === 'checkup' ? [{
+      '@type': 'FAQPage',
+      '@id': `${adres}#sss`,
+      inLanguage: dil,
+      isPartOf: { '@id': `${adres}#sayfa` },
+      mainEntity: t.checkup.sss.sorular.map((s) => ({
+        '@type': 'Question', name: s.soru, acceptedAnswer: { '@type': 'Answer', text: s.cevap },
+      })),
+    }] : []),
+  ],
+};
+---
+<link rel="canonical" href={adres} />
+{DILLER.map((d) => <link rel="alternate" hreflang={d} href={tam(adresler[d])} />)}
+<link rel="alternate" hreflang="x-default" href={tam(adresler.tr)} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={ISIM[dil]} />
+<meta property="og:title" content={baslik} />
+<meta property="og:description" content={aciklama} />
+<meta property="og:url" content={adres} />
+<meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
+<meta property="og:locale:alternate" content={dil === 'tr' ? 'en_US' : 'tr_TR'} />
+<meta property="og:image" content={gorsel} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={t.ortak.sembolAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={baslik} />
+<meta name="twitter:description" content={aciklama} />
+<meta name="twitter:image" content={gorsel} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(veri).replaceAll('<', '\\u003c')} />
