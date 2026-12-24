@@ -8,4 +8,4 @@ platform: web
 - **His:** Sade, güvenilir, ferah. Tek süslü parça 3D sembol.
 - **Dil:** TR ("sen" dili) ve EN.
 - **Sınırlar:** Uydurma sayı, ödül, doktor, yorum yok. Tanı veya tedavi vaadi yok. Sağlık bilgisi istenmez.
-- **Kaynak:** Kullanıcının yazdığı GOREV.md. Görsel değerler `src/styles/tokens.css` içinde.
+- **Kaynak:** Konu tercihi, sade tasarım yönü ve sembol fikri öğrencinin. GOREV.md, ölçüler, metin taslakları ve kod yapay zekâ (Claude) ile hazırlandı. Görsel değerler `src/styles/tokens.css` içinde.
