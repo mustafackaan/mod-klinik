@@ -1,0 +1,30 @@
+---
+// Check-up sayfasının çizimi: nabızlı kontrol listesi. Renkler tokens.css'ten gelir.
+const { alt } = Astro.props;
+const satirlar = [246, 306, 366];
+---
+<svg class="cizim" viewBox="0 0 486 486" width="486" height="486" role="img" aria-label={alt} data-olcu="kontrol listesi cizimi">
+  <rect class="zemin" width="486" height="486" rx="16" />
+  <rect class="lacivert" x="103" y="64" width="280" height="366" rx="24" />
+  <rect class="kagit" x="119" y="80" width="248" height="334" rx="12" />
+  <rect class="sari" x="191" y="44" width="104" height="48" rx="12" />
+  <path class="nabiz" d="M143 170h54l16-34 24 64 22-84 18 54h66" />
+  {satirlar.map((y, i) => (
+    <g>
+      <circle class="sari" cx="159" cy={y} r="16" />
+      <path class="tik" d={`m152 ${y + 1} 5 5 10-11`} />
+      <rect class="cizgi" x="191" y={y - 5} width={[144, 112, 128][i]} height="10" rx="5" />
+    </g>
+  ))}
+</svg>
+<style>
+  .cizim { width: 100%; height: auto; }
+  .zemin { fill: var(--acik-gri); }
+  .lacivert { fill: var(--lacivert); }
+  .kagit { fill: var(--beyaz); }
+  .sari { fill: var(--sari); }
+  .cizgi { fill: var(--ince-cizgi); }
+  .nabiz, .tik { fill: none; stroke: var(--lacivert); stroke-linecap: round; stroke-linejoin: round; }
+  .nabiz { stroke-width: 7; }
+  .tik { stroke-width: 3; }
+</style>

@@ -1,14 +1,70 @@
 ---
 import Temel from '../layouts/Temel.astro';
+import Adimlar from '../components/Adimlar.astro';
+import Buton from '../components/Buton.astro';
+import Kart from '../components/Kart.astro';
+import KontrolCizimi from '../components/KontrolCizimi.astro';
 import RandevuBandi from '../components/RandevuBandi.astro';
+import Sorular from '../components/Sorular.astro';
 import { metinler } from '../i18n/index.js';
+import { SAYFALAR } from '../config/site.js';
 const { dil } = Astro.props;
-const t = metinler(dil).checkup;
+const { checkup: t, ortak } = metinler(dil);
+const kartIkonlari = ['form', 'olcum', 'tup', 'bildirim'];
 ---
 <Temel dil={dil} sayfa="checkup">
-  <section class="kapsayici bolum">
-    <h1>{t.baslik}</h1>
-    <p class="ikincil">{t.aciklama}</p>
+  <section class="karsilama" data-olcu="karsilama">
+    <div class="kapsayici grid orta">
+      <div class="yazi">
+        <h1>{t.baslik.replace('-', '\u2060-\u2060') /* check-up tireden bölünmesin */}</h1>
+        <p class="ikincil">{t.aciklama}</p>
+        <Buton href={SAYFALAR.randevu[dil]}>{ortak.randevuAl}</Buton>
+      </div>
+      <div class="gorsel"><KontrolCizimi alt={t.gorselAlt} /></div>
+    </div>
   </section>
+
+  <section class="bolum gri" aria-labelledby="dahil-baslik" data-olcu="neler dahil">
+    <div class="kapsayici">
+      <h2 id="dahil-baslik">{t.dahil.baslik}</h2>
+      <div class="grid dortlu">
+        {t.dahil.kartlar.map((k, i) => <Kart ikon={kartIkonlari[i]} {...k} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="surec-baslik" data-olcu="surec">
+    <div class="kapsayici">
+      <h2 id="surec-baslik">{t.surec.baslik}</h2>
+      <Adimlar adimlar={t.surec.adimlar} />
+    </div>
+  </section>
+
+  <section class="bolum sss" aria-labelledby="sss-baslik" data-olcu="sik sorulan sorular">
+    <div class="kapsayici grid">
+      <h2 id="sss-baslik">{t.sss.baslik}</h2>
+      <div class="liste"><Sorular sorular={t.sss.sorular} /></div>
+    </div>
+  </section>
+
   <RandevuBandi dil={dil} />
 </Temel>
+<style>
+  .karsilama { padding-block: var(--b-48); }
+  .orta { align-items: center; }
+  .yazi p { max-width: var(--satir-olcusu); margin-block: var(--b-24) var(--b-32); }
+  .bolum:not(.sss) h2 { margin-bottom: var(--b-32); }
+  .sss { padding-top: 0; }
+  @media (min-width: 768px) {
+    .yazi { grid-column: 1 / span 7; }
+    .gorsel { grid-column: 8 / -1; }
+    .dortlu > :global(*) { grid-column: span 6; }
+  }
+  @media (min-width: 1200px) {
+    .karsilama { padding-block: var(--b-64); }
+    .bolum:not(.sss) h2 { margin-bottom: var(--b-48); }
+    .dortlu > :global(*) { grid-column: span 3; }
+    .sss h2 { grid-column: 1 / span 4; }
+    .liste { grid-column: 5 / -1; }
+  }
+</style>

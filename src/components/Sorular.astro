@@ -1,0 +1,31 @@
+---
+import Ikon from './Ikon.astro';
+const { sorular } = Astro.props;
+---
+<div class="sorular">
+  {sorular.map((s) => (
+    <details>
+      <summary data-olcu="soru">{s.soru}<Ikon ad="asagi" /></summary>
+      <p class="ikincil">{s.cevap}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .sorular { border-top: var(--cizgi) solid var(--ince-cizgi); }
+  details { border-bottom: var(--cizgi) solid var(--ince-cizgi); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--b-16);
+    min-height: var(--dokunma);
+    padding-block: var(--b-24);
+    font: var(--h3);
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { transition: transform var(--sure) var(--egri); }
+  [open] summary :global(svg) { transform: rotate(180deg); }
+  p { max-width: var(--satir-olcusu); padding-bottom: var(--b-24); }
+</style>
