@@ -1,0 +1,16 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+const { dil = 'tr', baslik } = Astro.props;
+---
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <slot name="head" />
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,0 +1,77 @@
+/* Stil rehberi. Renk, yazı, boşluk ve köşe değerleri yalnızca burada yazılır.
+   Mobil değerler temel, büyük ekranda aşağıdaki @media blokları genişletir. */
+:root {
+  /* Renkler */
+  --lacivert: #0B1F3F;
+  --sari: #F5B82E;
+  --sari-hover: #E0A31E;
+  --beyaz: #FFFFFF;
+  --acik-gri: #F4F6F9;
+  --ikincil-metin: #43526B;
+  --ince-cizgi: #DDE3EC;
+  --alan-kenari: #7C8AA3;
+  --hata: #B42318;
+  --basari: #1B7F4B;
+  --odak: #1F5FBF;
+
+  /* Yazı */
+  --font: 'Manrope', system-ui, sans-serif;
+  --h1: 800 40px/46px var(--font);
+  --h2: 800 30px/38px var(--font);
+  --h3: 700 21px/28px var(--font);
+  --govde: 400 17px/27px var(--font);
+  --kucuk: 500 15px/22px var(--font);
+  --kalin: 700;
+
+  /* Boşluk */
+  --b-8: 8px;
+  --b-16: 16px;
+  --b-24: 24px;
+  --b-32: 32px;
+  --b-48: 48px;
+  --b-64: 64px;
+  --b-96: 96px;
+  --bolum: var(--b-64);
+
+  /* Köşe */
+  --kose-kucuk: 10px;
+  --kose-kart: 16px;
+
+  /* Grid */
+  --icerik: 1200px;
+  --kenar: 20px;
+  --ara: 24px;
+
+  /* Ölçüler */
+  --cizgi: 1px;
+  --cizgi-kalin: 2px;
+  --aktif-cizgi: 3px;
+  --odak-kalinlik: 3px;
+  --odak-bosluk: 3px;
+  --buton-y: 56px;
+  --dokunma: 44px;
+  --ikon: 24px;
+  --header-y: 72px;
+  --satir-olcusu: 60ch;
+
+  /* Hareket (en fazla 300 ms) */
+  --sure: 180ms;
+  --sure-uzun: 300ms;
+  --egri: cubic-bezier(0.16, 1, 0.3, 1);
+  --golge: 0 12px 28px -12px rgb(11 31 63 / 0.22);
+}
+
+@media (min-width: 768px) {
+  :root { --kenar: 40px; }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --h1: 800 64px/70px var(--font);
+    --h2: 800 40px/48px var(--font);
+    --h3: 700 24px/32px var(--font);
+    --govde: 400 18px/28px var(--font);
+    --bolum: var(--b-96);
+    --header-y: 88px;
+  }
+}

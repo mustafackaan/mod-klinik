@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Astro ve ortam ayarları
+.astro
+.env
+.impeccable

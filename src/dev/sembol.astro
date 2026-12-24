@@ -1,0 +1,37 @@
+---
+// Geliştirme aracı: sembolü büyük gösterir ve 2000x2000 PNG indirir.
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sembol</title>
+  </head>
+  <body>
+    <main id="sahne" aria-label="Nabız atan 3D sembol: lacivert artı ve sarı nabız çizgisi"></main>
+    <div class="alt"><button id="indir" type="button">PNG indir (2000×2000)</button></div>
+    <script>
+      import '../sembol.js';
+    </script>
+    <style>
+      body { display: grid; grid-template-rows: 1fr auto; height: 100vh; background: var(--acik-gri); }
+      #sahne { min-height: 0; }
+      #sahne :global(canvas) { display: block; width: 100%; height: 100%; }
+      .alt { display: flex; justify-content: center; padding: var(--b-24); }
+      button {
+        min-height: var(--buton-y);
+        padding-inline: var(--b-32);
+        border: 0;
+        border-radius: var(--kose-kucuk);
+        background: var(--sari);
+        font-weight: var(--kalin);
+        cursor: pointer;
+      }
+    </style>
+  </body>
+</html>
