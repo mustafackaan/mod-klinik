@@ -4,51 +4,62 @@
 const YAKINLIK = 2000 / 1560; // görselin kesilme oranı (araclar/sembol-png.mjs) ile aynı
 const az = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-function webglVar() {
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'));
-  } catch {
-    return false;
-  }
-}
-
 function hazirla(kap) {
-  let sembol = null;
-  let yukleniyor = false;
+  let isci = null;
+  let hazir = false;
   let ekranda = false;
 
-  async function guncelle() {
-    const calissin = ekranda && !az.matches && !document.hidden;
-    if (sembol) {
-      kap.classList.toggle('canli', !az.matches);
-      return calissin ? sembol.baslat() : sembol.durdur();
-    }
-    if (!calissin || yukleniyor) return;
-    yukleniyor = true;
-    if (!webglVar()) return;
-    try {
-      const { sembolKur } = await import('../sembol.js');
-      sembol = sembolKur(kap, { yakinlik: YAKINLIK });
-      sembol.tuval.setAttribute('aria-hidden', 'true');
-      sembol.tuval.addEventListener('webglcontextlost', () => {
-        sembol.durdur();
-        kap.classList.remove('canli');
-      });
-      requestAnimationFrame(guncelle);
-    } catch {
-      kap.querySelector('canvas')?.remove(); // yüklenemedi: görsel kalır
-    }
+  function birak() {
+    if (!kap.querySelector('canvas')) return;
+    isci.terminate();
+    kap.classList.remove('canli');
+    kap.querySelector('canvas').remove(); // görsel kalır
+    guncelle = () => {};
   }
+
+  function kur() {
+    const tuval = document.createElement('canvas');
+    tuval.setAttribute('aria-hidden', 'true');
+    kap.append(tuval);
+    const stil = getComputedStyle(kap);
+    const ayar = {
+      yakinlik: YAKINLIK,
+      oran: window.devicePixelRatio,
+      renkler: { lacivert: stil.getPropertyValue('--lacivert').trim(), sari: stil.getPropertyValue('--sari').trim() },
+    };
+    const uzak = tuval.transferControlToOffscreen();
+    isci = new Worker(new URL('./sembol-isci.js', import.meta.url), { type: 'module' });
+    isci.onerror = birak;
+    isci.onmessage = ({ data }) => {
+      if (data === 'hata') return birak();
+      hazir = true;
+      guncelle();
+    };
+    isci.postMessage({ tuval: uzak, ayar, boyut: [kap.clientWidth, kap.clientHeight], calissin: true }, [uzak]);
+    new ResizeObserver(() => isci.postMessage({ boyut: [kap.clientWidth, kap.clientHeight] })).observe(kap);
+  }
+
+  let guncelle = () => {
+    const calissin = ekranda && !az.matches && !document.hidden;
+    if (isci) {
+      kap.classList.toggle('canli', hazir && !az.matches);
+      isci.postMessage({ calissin });
+    } else if (calissin) {
+      kur();
+    }
+  };
 
   new IntersectionObserver(([g]) => {
     ekranda = g.isIntersecting;
     guncelle();
   }).observe(kap);
-  az.addEventListener('change', guncelle);
-  document.addEventListener('visibilitychange', guncelle);
+  az.addEventListener('change', () => guncelle());
+  document.addEventListener('visibilitychange', () => guncelle());
 }
 
 function basla() {
+  // Eski tarayıcı: görsel yeterli
+  if (!('transferControlToOffscreen' in HTMLCanvasElement.prototype)) return;
   const bosta = window.requestIdleCallback ?? ((is) => setTimeout(is, 300));
   bosta(() => document.querySelectorAll('[data-sembol]').forEach(hazirla));
 }

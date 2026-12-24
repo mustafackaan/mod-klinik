@@ -16,6 +16,7 @@ const gelistirmeSayfalari = {
 export default defineConfig({
   site: SITE_URL,
   build: { inlineStylesheets: 'always' },
+  vite: { worker: { format: 'es' } }, // sembol işçisi kendi içinde import() kullanır
   devToolbar: { enabled: false },
   integrations: [gelistirmeSayfalari],
 });

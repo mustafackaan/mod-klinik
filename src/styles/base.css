@@ -30,6 +30,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   outline: var(--odak-kalinlik) solid var(--odak);
   outline-offset: var(--odak-bosluk);
 }
+/* Takvim simgesi odaktayken de alanın halkası görünsün */
+input[type='date']:is(:focus, :focus-within) { outline: var(--odak-kalinlik) solid var(--odak); outline-offset: var(--odak-bosluk); }
 .koyu :focus-visible { outline-color: var(--sari); }
 
 .kapsayici {

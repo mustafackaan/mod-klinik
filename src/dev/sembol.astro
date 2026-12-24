@@ -18,7 +18,14 @@ import '../styles/base.css';
     <script>
       import { sembolKur } from '../sembol.js';
 
-      const sembol = sembolKur(document.getElementById('sahne'));
+      const kap = document.getElementById('sahne');
+      const tuval = kap.appendChild(document.createElement('canvas'));
+      const stil = getComputedStyle(document.documentElement);
+      const sembol = sembolKur(tuval, {
+        oran: devicePixelRatio,
+        renkler: { lacivert: stil.getPropertyValue('--lacivert').trim(), sari: stil.getPropertyValue('--sari').trim() },
+      });
+      new ResizeObserver(() => sembol.boyutla(kap.clientWidth, kap.clientHeight)).observe(kap);
       const az = matchMedia('(prefers-reduced-motion: reduce)');
       const uygula = () => (az.matches ? sembol.sabitle() : sembol.baslat());
       az.addEventListener('change', uygula);

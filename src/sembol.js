@@ -1,21 +1,20 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-// Sembolü verilen kutunun içine kurar. Kurulunca durur; baslat() ile canlanır.
+// Sembolü verilen tuvale (canvas) kurar. Kurulunca durur; baslat() ile canlanır.
+// Sayfaya (DOM) dokunmaz, bu yüzden arka plan iş parçacığında da çalışır.
+// renkler: { lacivert, sari }, tokens.css'ten gelir.
 // yakinlik: 1 = PNG'deki kadraj. Sitede kutuyu daha iyi doldurması için büyütülür.
-export function sembolKur(kap, { yakinlik = 1 } = {}) {
-  // Renkler stil rehberinden (tokens.css) gelir
-  const stil = getComputedStyle(document.documentElement);
-  const LACIVERT = stil.getPropertyValue('--lacivert').trim();
-  const SARI = stil.getPropertyValue('--sari').trim();
+export function sembolKur(tuval, { renkler, oran = 1, yakinlik = 1 }) {
+  const LACIVERT = renkler.lacivert;
+  const SARI = renkler.sari;
 
   // --- Çizici (renderer): alpha:true sayesinde arka plan şeffaf olur ---
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ canvas: tuval, antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping; // renkleri soldurmadan parlak yerleri yumuşatır
   renderer.shadowMap.enabled = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  kap.appendChild(renderer.domElement);
+  renderer.setPixelRatio(Math.min(oran, 2));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -182,18 +181,17 @@ export function sembolKur(kap, { yakinlik = 1 } = {}) {
   scene.add(sembol);
 
   // --- Boyut ayarı ---
-  function boyutla() {
-    const w = kap.clientWidth;
-    const h = kap.clientHeight;
+  let en = 1;
+  let boy = 1;
+  function boyutla(w = en, h = boy) {
+    en = w;
+    boy = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Dar ekranda sembol taşmasın
     camera.position.z = camera.aspect < 1 ? 8 / camera.aspect : 8;
     camera.updateProjectionMatrix();
   }
-  const boyutIzleyici = new ResizeObserver(() => { boyutla(); renderer.render(scene, camera); });
-  boyutIzleyici.observe(kap);
-  boyutla();
 
   // --- Hareket ---
   // Sabit duruş: PNG alırken ve ilk karede kullanılır, site görseliyle aynıdır
@@ -202,6 +200,8 @@ export function sembolKur(kap, { yakinlik = 1 } = {}) {
     sembol.scale.setScalar(1);
     nabizAyar.uCanli.value = 0;
   }
+
+  sabitDurus();
 
   let gecenSure = 0; // durdurup başlatınca hareket kaldığı yerden sürsün
   let oncekiKare = null;
@@ -221,11 +221,12 @@ export function sembolKur(kap, { yakinlik = 1 } = {}) {
     renderer.render(scene, camera);
   }
 
-  sabitDurus();
-  renderer.render(scene, camera);
-
   return {
-    tuval: renderer.domElement,
+    // Kutu boyutu değişince çağrılır, durağan karede de görüntüyü yeniler
+    boyutla(w, h) {
+      boyutla(w, h);
+      renderer.render(scene, camera);
+    },
     baslat() {
       oncekiKare = null;
       renderer.setAnimationLoop(kare);
@@ -249,18 +250,12 @@ export function sembolKur(kap, { yakinlik = 1 } = {}) {
       camera.updateProjectionMatrix();
       sabitDurus(); // PNG hep aynı açıda ve tam sarı çıksın
       renderer.render(scene, camera);
-      const sonuc = new Promise((bitti) => renderer.domElement.toBlob(bitti, 'image/png'));
+      const sonuc = new Promise((bitti) => tuval.toBlob(bitti, 'image/png'));
       // Ekrandaki eski haline dön
       camera.zoom = yakinlik;
       renderer.setPixelRatio(eskiOran);
       boyutla();
       return sonuc;
-    },
-    yokEt() {
-      renderer.setAnimationLoop(null);
-      boyutIzleyici.disconnect();
-      renderer.dispose();
-      renderer.domElement.remove();
     },
   };
 }
