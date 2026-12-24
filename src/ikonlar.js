@@ -1,0 +1,20 @@
+// İkon seti: 24x24, 1.75 çizgi, yuvarlak uçlar. Hepsi bu proje için çizildi.
+export const IKONLAR = {
+  takvim: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  kontrol: '<rect x="5" y="4.5" width="14" height="16.5" rx="3"/><path d="M9 4.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4.5V6H9zM7.5 14H10l1.5-3 2 5 1.2-2h1.8"/>',
+  mesaj: '<path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v5a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4.15A3.5 3.5 0 0 1 4 12.5zM8.5 8.5h7M8.5 11.5h4"/>',
+  form: '<path d="M13.5 3H8a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8.5zM13.5 3v5.5H19M8.5 13h7M8.5 16.5h4"/>',
+  olcum: '<path d="M12 20.5C6.5 16.5 3.5 13 3.5 9.2A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.5 2.7c0 3.8-3 7.3-8.5 11.3z"/><path d="M6.8 12.5h2.7l1.5-3 2.2 5 1.4-2h2.6"/>',
+  tup: '<path d="M8.5 3h7M9.5 3v14.5a2.5 2.5 0 0 0 5 0V3M9.5 12h5"/>',
+  bildirim: '<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10zM10 20a2.3 2.3 0 0 0 4 0"/>',
+  telefon: '<rect x="6.5" y="2.75" width="11" height="18.5" rx="3"/><path d="M10.5 18h3"/>',
+  eposta: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 6.3 4.7a2.8 2.8 0 0 0 3.4 0L20 7.5"/>',
+  konum: '<path d="M12 21.5c4.7-4.5 7-8 7-11.5a7 7 0 0 0-14 0c0 3.5 2.3 7 7 11.5z"/><circle cx="12" cy="10" r="2.5"/>',
+  saat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/>',
+  ok: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  asagi: '<path d="m6 9.5 6 6 6-6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  kapat: '<path d="m6 6 12 12M18 6 6 18"/>',
+  onay: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.5"/>',
+  uyari: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/>',
+};

@@ -1,0 +1,50 @@
+---
+import { metinler } from '../i18n/index.js';
+import { ILETISIM, ISIM, SAYFALAR } from '../config/site.js';
+const { dil } = Astro.props;
+const t = metinler(dil);
+---
+<footer class="gri" data-olcu="footer">
+  <div class="kapsayici">
+    <div class="grid">
+      <div class="kol">
+        <p class="isim">{ISIM[dil]}</p>
+        <p class="ikincil">{t.footer.yazi}</p>
+      </div>
+      <nav class="kol" aria-label={t.footer.baglantilar}>
+        <h2>{t.footer.baglantilar}</h2>
+        <ul>
+          {Object.entries(SAYFALAR).map(([anahtar, adres]) => (
+            <li><a href={adres[dil]} data-olcu="footer baglantisi">{t.ortak.menu[anahtar]}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="kol">
+        <h2>{t.footer.iletisim}</h2>
+        <ul>
+          <li><a href={ILETISIM.telefonLink} data-olcu="footer baglantisi">{ILETISIM.telefon}</a></li>
+          <li><a href={`mailto:${ILETISIM.eposta}`} data-olcu="footer baglantisi">{ILETISIM.eposta}</a></li>
+          <li class="adres">{t.iletisim.adres}</li>
+        </ul>
+      </div>
+    </div>
+    <p class="not">{t.footer.kurgusal}</p>
+  </div>
+</footer>
+<style>
+  footer { padding-block: var(--b-64) var(--b-32); }
+  .isim, h2 { font: var(--h3); letter-spacing: -0.01em; }
+  .isim + p { max-width: 36ch; margin-top: var(--b-8); }
+  ul { margin-top: var(--b-8); }
+  a { display: inline-flex; align-items: center; min-height: var(--dokunma); color: var(--ikincil-metin); text-decoration: none; }
+  a:hover { color: var(--lacivert); text-decoration: underline; }
+  .adres { padding-top: var(--b-8); color: var(--ikincil-metin); }
+  .not {
+    margin-top: var(--b-48);
+    padding-top: var(--b-24);
+    border-top: var(--cizgi) solid var(--ince-cizgi);
+    color: var(--ikincil-metin);
+    font: var(--kucuk);
+  }
+  @media (min-width: 768px) { .kol { grid-column: span 4; } }
+</style>

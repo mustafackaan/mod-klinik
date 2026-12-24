@@ -1,0 +1,34 @@
+---
+// Sırası önemli olan adımlar: numaralı liste (4+4+4)
+const { adimlar } = Astro.props;
+---
+<ol class="grid adimlar">
+  {adimlar.map((a, i) => (
+    <li data-olcu="adim">
+      <span class="no" aria-hidden="true" data-olcu="adim numarasi">{i + 1}</span>
+      <div>
+        <h3>{a.baslik}</h3>
+        <p class="ikincil">{a.metin}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  li { display: flex; gap: var(--b-16); }
+  .no {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--b-48);
+    height: var(--b-48);
+    border-radius: 50%;
+    background: var(--lacivert);
+    color: var(--beyaz);
+    font: var(--h3);
+  }
+  p { margin-top: var(--b-8); }
+  h3 { padding-top: var(--b-8); }
+  @media (min-width: 768px) {
+    li { grid-column: span 4; flex-direction: column; }
+  }
+</style>

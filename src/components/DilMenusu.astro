@@ -1,0 +1,78 @@
+---
+import Ikon from './Ikon.astro';
+import { metinler } from '../i18n/index.js';
+import { DILLER, SAYFALAR } from '../config/site.js';
+// details/summary: JavaScript olmadan da açılır. Betik yalnızca Esc ve dışarı tıklamayı ekler.
+const { dil, sayfa } = Astro.props;
+const t = metinler(dil).ortak;
+---
+<details class="dil" data-dil-menusu>
+  <summary aria-label={t.dilSec} data-olcu="dil dugmesi">{dil.toUpperCase()}<Ikon ad="asagi" /></summary>
+  <ul data-olcu="dil menusu">
+    {DILLER.map((d) => (
+      <li>
+        <a href={SAYFALAR[sayfa][d]} lang={d} hreflang={d} aria-current={d === dil ? 'true' : undefined} data-olcu="dil secenegi">
+          {metinler(d).ortak.dilAdi}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+<style>
+  .dil { position: relative; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--b-8);
+    min-height: var(--dokunma);
+    padding-inline: var(--b-16) var(--b-8);
+    border: var(--cizgi) solid var(--ince-cizgi);
+    border-radius: var(--kose-kucuk);
+    font: var(--kucuk);
+    font-weight: var(--kalin);
+    list-style: none;
+    cursor: pointer;
+    transition: border-color var(--sure);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, [open] summary { border-color: var(--lacivert); }
+  summary :global(svg) { transition: transform var(--sure) var(--egri); }
+  [open] summary :global(svg) { transform: rotate(180deg); }
+  ul {
+    position: absolute;
+    top: calc(100% + var(--b-8));
+    right: 0;
+    z-index: 2;
+    min-width: 160px;
+    padding: var(--b-8);
+    border: var(--cizgi) solid var(--ince-cizgi);
+    border-radius: var(--kose-kart);
+    background: var(--beyaz);
+    box-shadow: var(--golge);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--dokunma);
+    padding-inline: var(--b-16);
+    border-radius: var(--kose-kucuk);
+    text-decoration: none;
+  }
+  a:hover { background: var(--acik-gri); }
+  a[aria-current] { font-weight: var(--kalin); }
+</style>
+<script>
+  document.querySelectorAll('[data-dil-menusu]').forEach((menu) => {
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+    menu.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+  });
+</script>

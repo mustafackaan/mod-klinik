@@ -58,3 +58,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Klavye kullanıcısı için: odaklanınca görünür */
+.atla {
+  position: fixed;
+  top: var(--b-8);
+  left: var(--b-8);
+  z-index: 20;
+  padding: var(--b-16) var(--b-24);
+  border-radius: var(--kose-kucuk);
+  background: var(--sari);
+  font-weight: var(--kalin);
+}
+.atla:not(:focus) { transform: translateY(-200%); }
+main:focus { outline: none; }
+
+.menu-acik { overflow: hidden; }

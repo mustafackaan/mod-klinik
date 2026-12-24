@@ -1,7 +1,16 @@
 ---
 import Temel from '../layouts/Temel.astro';
-import { ISIM } from '../config/site.js';
+import Adimlar from '../components/Adimlar.astro';
+import Kart from '../components/Kart.astro';
+import RandevuBandi from '../components/RandevuBandi.astro';
+import { metinler } from '../i18n/index.js';
+const t = metinler('tr').anasayfa;
 ---
-<Temel baslik={ISIM.tr}>
-  <main class="kapsayici bolum"><h1>{ISIM.tr}</h1></main>
+<Temel dil="tr" sayfa="anasayfa">
+  <section class="kapsayici bolum">
+    <h1>{t.baslik}</h1>
+    <Kart ikon="takvim" {...t.secenekler.randevu} href="/" />
+    <Adimlar adimlar={t.nasil.adimlar} />
+  </section>
+  <RandevuBandi dil="tr" />
 </Temel>

@@ -1,0 +1,23 @@
+---
+import Buton from './Buton.astro';
+import { metinler } from '../i18n/index.js';
+import { SAYFALAR } from '../config/site.js';
+const { dil } = Astro.props;
+const t = metinler(dil).bant;
+---
+<section class="koyu bolum" aria-labelledby="bant-baslik" data-olcu="randevu bandi">
+  <div class="kapsayici ic">
+    <div>
+      <h2 id="bant-baslik">{t.baslik}</h2>
+      <p>{t.metin}</p>
+    </div>
+    <Buton href={SAYFALAR.randevu[dil]}>{t.buton}</Buton>
+  </div>
+</section>
+<style>
+  .ic { display: grid; gap: var(--b-32); justify-items: start; }
+  p { margin-top: var(--b-16); }
+  @media (min-width: 768px) {
+    .ic { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

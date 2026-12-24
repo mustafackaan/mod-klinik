@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import sembol from '../assets/sembol-kirpik.png';
+import { ISIM, SAYFALAR } from '../config/site.js';
+const { dil } = Astro.props;
+---
+<a class="logo" href={SAYFALAR.anasayfa[dil]} data-olcu="logo">
+  <Image src={sembol} alt="" width={40} height={40} densities={[1, 2, 3]} format="webp" loading="eager" data-olcu="logo sembolu" />
+  <span data-olcu="logo yazisi">{ISIM[dil]}</span>
+</a>
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--b-8);
+    min-height: var(--dokunma);
+    font: var(--h3);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>

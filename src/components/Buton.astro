@@ -1,0 +1,35 @@
+---
+// tur: "birincil" (sarı) veya "ikincil" (lacivert çerçeve). href varsa bağlantı, yoksa button olur.
+const { tur = 'birincil', href, class: sinif, ...kalan } = Astro.props;
+const Etiket = href ? 'a' : 'button';
+---
+<Etiket class:list={['buton', tur, sinif]} href={href} data-olcu="buton" {...kalan}><slot /></Etiket>
+<style>
+  .buton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--b-8);
+    min-height: var(--buton-y);
+    padding-inline: var(--b-32);
+    border: var(--cizgi-kalin) solid transparent;
+    border-radius: var(--kose-kucuk);
+    font-weight: var(--kalin);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--sure), color var(--sure), transform var(--sure) var(--egri);
+  }
+  .birincil { background: var(--sari); color: var(--lacivert); }
+  .birincil:hover { background: var(--sari-hover); }
+  .ikincil { border-color: var(--lacivert); background: transparent; color: var(--lacivert); }
+  .ikincil:hover { background: var(--lacivert); color: var(--beyaz); }
+  .buton:active { transform: scale(0.98); }
+  .buton:disabled {
+    border-color: transparent;
+    background: var(--ince-cizgi);
+    color: var(--ikincil-metin);
+    cursor: not-allowed;
+    transform: none;
+  }
+</style>

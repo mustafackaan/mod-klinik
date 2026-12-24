@@ -1,0 +1,141 @@
+{
+  "ortak": {
+    "dilAdi": "English",
+    "dilSec": "Choose language, currently EN",
+    "icerigeGec": "Skip to content",
+    "menuAdi": "Main menu",
+    "menuAc": "Open menu",
+    "menuKapat": "Close menu",
+    "randevuAl": "Book a visit",
+    "menu": {
+      "anasayfa": "Home",
+      "checkup": "Smart Check-up",
+      "randevu": "Appointments & Contact"
+    },
+    "sembolAlt": "A thick navy cross with a yellow heartbeat line running through it"
+  },
+  "seo": {
+    "anasayfa": {
+      "baslik": "{isim} | Book a visit without the wait",
+      "aciklama": "Book from your phone, fill in your form at home and get a message when your results are ready. {isim} is a fictional smart clinic project."
+    },
+    "checkup": {
+      "baslik": "Smart Check-up | {isim}",
+      "aciklama": "What a Smart Check-up includes, how the visit works and how you get your results. Have a quick look, then request a visit."
+    },
+    "randevu": {
+      "baslik": "Appointments & Contact | {isim}",
+      "aciklama": "Fill in a short form, pick a day that suits you and send your request. Address, phone and opening hours are here too."
+    },
+    "bulunamadi": {
+      "baslik": "Page not found | {isim}",
+      "aciklama": "The page you were looking for isn't here. You can carry on from the home page."
+    }
+  },
+  "anasayfa": {
+    "baslik": "Your health shouldn't wait in line.",
+    "aciklama": "Book from your phone and fill in your form at home. We'll let you know as soon as your results are ready.",
+    "secenekler": {
+      "baslik": "What would you like to do?",
+      "randevu": { "baslik": "Book a visit", "metin": "Pick a service and a day. Your request takes a few minutes." },
+      "checkup": { "baslik": "Smart Check-up", "metin": "See what's included and how the visit works." },
+      "iletisim": { "baslik": "Get in touch", "metin": "Got a question? Phone, email and address in one place." }
+    },
+    "nasil": {
+      "baslik": "How it works",
+      "adimlar": [
+        { "baslik": "Book a visit", "metin": "Choose a day that suits you. We'll call to agree on a time." },
+        { "baslik": "Fill in the form", "metin": "Complete your pre-visit form at home, before you come in." },
+        { "baslik": "See your results", "metin": "Get a message when they're ready and open them on your phone." }
+      ]
+    }
+  },
+  "checkup": {
+    "baslik": "Your check-up, planned around one visit.",
+    "aciklama": "You fill in the form ahead of time, so your plan is ready when you arrive. A clear summary of your results comes to your phone.",
+    "gorselAlt": "Drawing of a checklist with a heartbeat line and ticked items",
+    "dahil": {
+      "baslik": "What's included?",
+      "kartlar": [
+        { "baslik": "Pre-visit form", "metin": "A short form to fill in before you arrive." },
+        { "baslik": "Basic measurements", "metin": "Blood pressure, pulse, height and weight." },
+        { "baslik": "Lab tests", "metin": "The tests your doctor asks for, in the same visit." },
+        { "baslik": "Results message", "metin": "A message and a plain summary when they're in." }
+      ]
+    },
+    "surec": {
+      "baslik": "How does it go?",
+      "adimlar": [
+        { "baslik": "Before you come", "metin": "Book your visit and fill in the pre-visit form." },
+        { "baslik": "At the clinic", "metin": "Measurements and tests happen one after another, in one visit." },
+        { "baslik": "Afterwards", "metin": "Your summary arrives on your phone. You can plan a talk with a doctor." }
+      ]
+    },
+    "sss": {
+      "baslik": "Common questions",
+      "sorular": [
+        { "soru": "How long does a check-up take?", "cevap": "It depends on the tests you need. We'll give you an estimate when we confirm your visit, so you can plan your day." },
+        { "soru": "Do I need to fast beforehand?", "cevap": "Some tests may require it. If that applies to you, your confirmation will say so clearly." },
+        { "soru": "How do I get my results?", "cevap": "You'll get a message when they're ready. Open the summary on your phone and ask a doctor anything you're unsure about." },
+        { "soru": "Can I change my appointment?", "cevap": "Yes. Just use the phone number or email on the Appointments & Contact page." }
+      ]
+    }
+  },
+  "randevu": {
+    "baslik": "Request an appointment",
+    "aciklama": "Fill in the form and we'll call you to agree on a time.",
+    "form": {
+      "adSoyad": "Full name",
+      "telefon": "Phone",
+      "telefonIpucu": "Example: 0500 000 00 00",
+      "eposta": "Email",
+      "hizmet": "Service",
+      "hizmetSec": "Choose a service",
+      "hizmetler": ["Smart Check-up", "Doctor's appointment", "Results review", "General question"],
+      "tarih": "Preferred date",
+      "mesaj": "Message (optional)",
+      "mesajNotu": "Please don't include any health information.",
+      "onay": "I agree to my details being used for this appointment request.",
+      "gonder": "Send request",
+      "gonderiliyor": "Sending…",
+      "hatalar": {
+        "adSoyad": "Enter your first and last name.",
+        "telefon": "Enter a phone number with at least 10 digits.",
+        "eposta": "Enter a valid email. Example: name@example.com",
+        "hizmet": "Choose a service from the list.",
+        "tarih": "Choose today or a later date.",
+        "onay": "Tick this box to continue."
+      },
+      "basariBaslik": "We've got your request",
+      "basariMetin": "Thank you. We'll be in touch as soon as we can.",
+      "ogrenciNotu": "This is a student project. Your details were not sent anywhere.",
+      "yeniTalep": "Make another request",
+      "gonderimHatasi": "Your request couldn't be sent. Check your connection and try again."
+    }
+  },
+  "iletisim": {
+    "baslik": "Get in touch",
+    "adresBaslik": "Address",
+    "adres": "0 Example Street, Sample District, Exampleville",
+    "telefonBaslik": "Phone",
+    "epostaBaslik": "Email",
+    "saatBaslik": "Opening hours",
+    "saatler": ["Monday - Friday: 8 am - 8 pm", "Saturday: 9 am - 2 pm", "Sunday: Closed"]
+  },
+  "bant": {
+    "baslik": "Pick a day. We'll plan the rest together.",
+    "metin": "Requesting a visit takes just a few steps.",
+    "buton": "Book a visit"
+  },
+  "footer": {
+    "yazi": "Booking, pre-visit forms and results messages in one place.",
+    "baglantilar": "Pages",
+    "iletisim": "Contact",
+    "kurgusal": "This is a fictional project made for the Fundamentals of Web Design course at Akdeniz University."
+  },
+  "bulunamadi": {
+    "baslik": "We couldn't find that page.",
+    "metin": "The address may have changed or been mistyped. You can carry on from the home page.",
+    "buton": "Back to home"
+  }
+}

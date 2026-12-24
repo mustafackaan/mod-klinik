@@ -1,0 +1,37 @@
+---
+import Ikon from './Ikon.astro';
+// href verilirse kartın tamamı tıklanır, ama ekran okuyucu tek bir bağlantı duyar.
+const { ikon, baslik, metin, href } = Astro.props;
+---
+<article class:list={['kart', { tiklanir: href }]} data-olcu="kart">
+  <Ikon ad={ikon} />
+  <h3>{href ? <a href={href}>{baslik}</a> : baslik}</h3>
+  <p class="ikincil">{metin}</p>
+  {href && <span class="git"><Ikon ad="ok" /></span>}
+</article>
+<style>
+  .kart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--b-24);
+    border: var(--cizgi) solid var(--ince-cizgi);
+    border-radius: var(--kose-kart);
+    background: var(--beyaz);
+    transition: transform var(--sure) var(--egri), box-shadow var(--sure), border-color var(--sure);
+  }
+  h3 { margin-top: var(--b-24); }
+  p { margin-top: var(--b-8); }
+  a { text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: var(--odak-kalinlik) solid var(--odak); outline-offset: var(--odak-bosluk); }
+  .git { margin-top: auto; padding-top: var(--b-24); }
+  .git :global(svg) { transition: transform var(--sure) var(--egri); }
+  @media (hover: hover) {
+    .tiklanir:hover { transform: translateY(-4px); border-color: var(--alan-kenari); box-shadow: var(--golge); }
+    .tiklanir:hover .git :global(svg) { transform: translateX(4px); }
+  }
+  @media (min-width: 1200px) { .kart { padding: var(--b-32); } }
+</style>

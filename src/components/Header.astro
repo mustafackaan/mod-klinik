@@ -1,0 +1,111 @@
+---
+import Buton from './Buton.astro';
+import DilMenusu from './DilMenusu.astro';
+import Ikon from './Ikon.astro';
+import Logo from './Logo.astro';
+import { metinler } from '../i18n/index.js';
+import { SAYFALAR } from '../config/site.js';
+// sayfa: aktif sayfanın anahtarı. 404'te hiçbiri aktif değildir.
+const { dil, sayfa } = Astro.props;
+const t = metinler(dil).ortak;
+const menuId = `menu-${dil}`;
+---
+<header class="header" data-header data-olcu="header">
+  <div class="kapsayici ic">
+    <Logo dil={dil} />
+    <nav id={menuId} aria-label={t.menuAdi} data-menu>
+      <ul>
+        {Object.entries(SAYFALAR).map(([anahtar, adres]) => (
+          <li><a href={adres[dil]} aria-current={anahtar === sayfa ? 'page' : undefined} data-olcu="menu baglantisi">{t.menu[anahtar]}</a></li>
+        ))}
+      </ul>
+      <Buton href={SAYFALAR.randevu[dil]} class="menu-buton">{t.randevuAl}</Buton>
+    </nav>
+    <DilMenusu dil={dil} sayfa={sayfa ?? 'anasayfa'} />
+    <button class="hamburger" type="button" aria-expanded="false" aria-controls={menuId}
+      aria-label={t.menuAc} data-ac={t.menuAc} data-kapat={t.menuKapat} data-hamburger data-olcu="hamburger dugmesi">
+      <span class="ac"><Ikon ad="menu" /></span>
+      <span class="kapat"><Ikon ad="kapat" /></span>
+    </button>
+  </div>
+</header>
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: var(--cizgi) solid var(--ince-cizgi);
+    background: var(--beyaz);
+  }
+  .ic {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--b-8);
+    min-height: var(--header-y);
+  }
+  .ic > :global(.logo) { margin-right: auto; }
+  nav { order: 1; width: 100%; padding-bottom: var(--b-16); }
+  nav li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--dokunma);
+    text-decoration: none;
+  }
+  nav :global(.menu-buton) { display: none; }
+  .hamburger { display: none; }
+
+  /* Mobil menü: betik çalışıyorsa hamburger ile açılan tam ekran panel */
+  @media (max-width: 1199.98px) {
+    :global(.js) .hamburger {
+      display: grid;
+      place-items: center;
+      width: var(--dokunma);
+      height: var(--dokunma);
+      padding: 0;
+      border: 0;
+      border-radius: var(--kose-kucuk);
+      background: transparent;
+      cursor: pointer;
+    }
+    .kapat, [data-acik] .ac { display: none; }
+    [data-acik] .kapat { display: block; }
+    :global(.js) nav { display: none; }
+    :global(.js) [data-acik] nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--b-32);
+      height: calc(100dvh - var(--header-y));
+      padding: var(--b-32) var(--kenar);
+      overflow-y: auto;
+      background: var(--beyaz);
+    }
+    :global(.js) nav li { border-bottom: var(--cizgi) solid var(--ince-cizgi); }
+    :global(.js) nav li a { min-height: var(--b-64); font: var(--h3); }
+    :global(.js) nav :global(.menu-buton) { display: inline-flex; flex: none; }
+    nav li a[aria-current] {
+      text-decoration: underline var(--sari) var(--aktif-cizgi);
+      text-underline-offset: var(--b-8);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .ic { column-gap: var(--b-32); }
+    nav { order: 0; width: auto; padding: 0; }
+    nav ul { display: flex; gap: var(--b-32); }
+    nav li a {
+      min-height: var(--dokunma);
+      border-block: var(--aktif-cizgi) solid transparent;
+      transition: border-color var(--sure);
+    }
+    nav li a:hover { border-bottom-color: var(--ince-cizgi); }
+    nav li a[aria-current] { border-bottom-color: var(--sari); font-weight: var(--kalin); }
+  }
+</style>
+<script>
+  import '../betikler/menu.js';
+</script>

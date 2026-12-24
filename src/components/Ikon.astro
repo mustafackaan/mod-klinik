@@ -1,0 +1,17 @@
+---
+import { IKONLAR } from '../ikonlar.js';
+const { ad } = Astro.props;
+---
+<svg class="ikon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-olcu={`ikon ${ad}`} set:html={IKONLAR[ad]} />
+<style>
+  .ikon {
+    flex: none;
+    width: var(--ikon);
+    height: var(--ikon);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

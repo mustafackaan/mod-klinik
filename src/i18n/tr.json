@@ -1,0 +1,141 @@
+{
+  "ortak": {
+    "dilAdi": "Türkçe",
+    "dilSec": "Dil seç, şu an TR",
+    "icerigeGec": "İçeriğe geç",
+    "menuAdi": "Ana menü",
+    "menuAc": "Menüyü aç",
+    "menuKapat": "Menüyü kapat",
+    "randevuAl": "Randevu al",
+    "menu": {
+      "anasayfa": "Ana sayfa",
+      "checkup": "Akıllı Check-up",
+      "randevu": "Randevu ve İletişim"
+    },
+    "sembolAlt": "Lacivert, kalın bir artı ve ortasından geçen sarı nabız çizgisi"
+  },
+  "seo": {
+    "anasayfa": {
+      "baslik": "{isim} | Sıra beklemeden randevu al",
+      "aciklama": "Randevunu telefondan al, ön formunu evden doldur, sonucun hazır olunca haberin olsun. {isim} kurgusal bir akıllı klinik projesidir."
+    },
+    "checkup": {
+      "baslik": "Akıllı Check-up | {isim}",
+      "aciklama": "Akıllı Check-up nasıl ilerler, neler dahil, sonuçlar nasıl gelir? Hepsini kısaca öğren ve randevu talebini bırak."
+    },
+    "randevu": {
+      "baslik": "Randevu ve İletişim | {isim}",
+      "aciklama": "Kısa formu doldur, sana uygun günü seç ve randevu talebini bırak. Adres, telefon ve çalışma saatleri de burada."
+    },
+    "bulunamadi": {
+      "baslik": "Sayfa bulunamadı | {isim}",
+      "aciklama": "Aradığın sayfa burada yok. Ana sayfadan devam edebilirsin."
+    }
+  },
+  "anasayfa": {
+    "baslik": "Sağlığın için sıra bekleme.",
+    "aciklama": "Randevunu telefondan al, ön formunu evden doldur. Sonucun hazır olunca sana haber verelim.",
+    "secenekler": {
+      "baslik": "Ne yapmak istiyorsun?",
+      "randevu": { "baslik": "Randevu al", "metin": "Hizmetini ve gününü seç, talebini birkaç dakikada bırak." },
+      "checkup": { "baslik": "Akıllı Check-up", "metin": "Neler dahil, süreç nasıl ilerliyor, önce bir göz at." },
+      "iletisim": { "baslik": "Bize ulaş", "metin": "Aklına takılanı sor. Telefon, e-posta ve adres tek yerde." }
+    },
+    "nasil": {
+      "baslik": "Nasıl çalışır?",
+      "adimlar": [
+        { "baslik": "Randevu al", "metin": "Sana uygun günü seç. Seni arayıp saati birlikte netleştirelim." },
+        { "baslik": "Formu doldur", "metin": "Ön değerlendirme formunu gelmeden önce, evden doldur." },
+        { "baslik": "Sonucunu gör", "metin": "Sonucun hazır olunca bildirim al, telefonundan aç." }
+      ]
+    }
+  },
+  "checkup": {
+    "baslik": "Check-up'ın tek ziyarette, sade bir planla.",
+    "aciklama": "Formunu önceden doldurursun, geldiğinde planın hazır olur. Sonuçların anlaşılır bir özetle telefonuna gelir.",
+    "gorselAlt": "Üzerinde nabız çizgisi ve işaretlenmiş maddeler olan bir kontrol listesi çizimi",
+    "dahil": {
+      "baslik": "Neler dahil?",
+      "kartlar": [
+        { "baslik": "Ön değerlendirme", "metin": "Gelmeden önce dolduracağın kısa bir form." },
+        { "baslik": "Temel ölçümler", "metin": "Tansiyon, nabız, boy ve kilo ölçümü." },
+        { "baslik": "Laboratuvar", "metin": "Hekimin gerekli gördüğü testler, aynı ziyarette." },
+        { "baslik": "Sonuç bildirimi", "metin": "Sonucun çıkınca haber ve sade bir özet." }
+      ]
+    },
+    "surec": {
+      "baslik": "Süreç nasıl ilerler?",
+      "adimlar": [
+        { "baslik": "Gelmeden önce", "metin": "Randevunu alır, ön değerlendirme formunu doldurursun." },
+        { "baslik": "Klinikte", "metin": "Ölçümlerin ve testlerin sırayla, tek ziyarette yapılır." },
+        { "baslik": "Sonrasında", "metin": "Özetin telefonuna gelir. İstersen hekimle görüşme planlarsın." }
+      ]
+    },
+    "sss": {
+      "baslik": "Sık sorulan sorular",
+      "sorular": [
+        { "soru": "Check-up ne kadar sürer?", "cevap": "Yapılacak testlere göre değişir. Tahmini süreyi randevunu onaylarken söyleriz, sen de gününü ona göre planlarsın." },
+        { "soru": "Aç gelmem gerekir mi?", "cevap": "Bazı testler için gerekebilir. Senin için geçerliyse randevu onayında açıkça yazarız." },
+        { "soru": "Sonuçlarımı nasıl öğrenirim?", "cevap": "Sonucun hazır olunca bildirim gelir. Özeti telefonundan açar, sorularını hekime sorarsın." },
+        { "soru": "Randevumu değiştirebilir miyim?", "cevap": "Evet. Randevu ve İletişim sayfasındaki telefon ya da e-posta ile bize yazman yeterli." }
+      ]
+    }
+  },
+  "randevu": {
+    "baslik": "Randevu talebini bırak",
+    "aciklama": "Formu doldur, seni arayıp saati birlikte netleştirelim.",
+    "form": {
+      "adSoyad": "Ad soyad",
+      "telefon": "Telefon",
+      "telefonIpucu": "Örnek: 0500 000 00 00",
+      "eposta": "E-posta",
+      "hizmet": "Hizmet",
+      "hizmetSec": "Bir hizmet seç",
+      "hizmetler": ["Akıllı Check-up", "Muayene randevusu", "Sonuç görüşmesi", "Genel soru"],
+      "tarih": "Tercih ettiğin tarih",
+      "mesaj": "Mesaj (isteğe bağlı)",
+      "mesajNotu": "Lütfen sağlık bilgisi yazma.",
+      "onay": "Bilgilerimin bu randevu talebi için kullanılmasını kabul ediyorum.",
+      "gonder": "Talebi gönder",
+      "gonderiliyor": "Gönderiliyor…",
+      "hatalar": {
+        "adSoyad": "Adını ve soyadını yaz.",
+        "telefon": "Telefonunu en az 10 rakamla yaz.",
+        "eposta": "Geçerli bir e-posta yaz. Örnek: ad@example.com",
+        "hizmet": "Listeden bir hizmet seç.",
+        "tarih": "Bugün veya sonrası için bir tarih seç.",
+        "onay": "Devam etmek için bu kutuyu işaretle."
+      },
+      "basariBaslik": "Talebin alındı",
+      "basariMetin": "Teşekkürler. En kısa sürede seninle iletişime geçeceğiz.",
+      "ogrenciNotu": "Bu bir öğrenci projesidir, bilgilerin hiçbir yere gönderilmedi.",
+      "yeniTalep": "Yeni talep oluştur",
+      "gonderimHatasi": "Talebin gönderilemedi. İnternetini kontrol edip tekrar dene."
+    }
+  },
+  "iletisim": {
+    "baslik": "Bize ulaş",
+    "adresBaslik": "Adres",
+    "adres": "Örnek Mahallesi, Deneme Sokak No: 0, Örnekşehir",
+    "telefonBaslik": "Telefon",
+    "epostaBaslik": "E-posta",
+    "saatBaslik": "Çalışma saatleri",
+    "saatler": ["Pazartesi - Cuma: 08.00 - 20.00", "Cumartesi: 09.00 - 14.00", "Pazar: Kapalı"]
+  },
+  "bant": {
+    "baslik": "Gününü seç, gerisini birlikte planlayalım.",
+    "metin": "Randevu talebi bırakmak birkaç adım sürer.",
+    "buton": "Randevu al"
+  },
+  "footer": {
+    "yazi": "Randevu, ön form ve sonuç bildirimi tek yerde.",
+    "baglantilar": "Sayfalar",
+    "iletisim": "İletişim",
+    "kurgusal": "Bu site Akdeniz Üniversitesi Web Tasarımının Temelleri dersi için hazırlanmış kurgusal bir projedir."
+  },
+  "bulunamadi": {
+    "baslik": "Bu sayfayı bulamadık.",
+    "metin": "Adres değişmiş ya da yanlış yazılmış olabilir. Ana sayfadan devam edebilirsin.",
+    "buton": "Ana sayfaya dön"
+  }
+}
