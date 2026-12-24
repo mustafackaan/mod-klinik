@@ -1,0 +1,60 @@
+---
+import Alan from './Alan.astro';
+import Buton from './Buton.astro';
+import Ikon from './Ikon.astro';
+import { metinler } from '../i18n/index.js';
+const { dil } = Astro.props;
+const t = metinler(dil).randevu.form;
+// .env içindeki PUBLIC_FORM_ENDPOINT. Boşsa hiçbir yere veri gönderilmez.
+const gonderimAdresi = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+<div class="cerceve" data-form-kutusu>
+  <form method="post" action={gonderimAdresi || undefined} data-form data-adres={gonderimAdresi}
+    data-gonderiliyor={t.gonderiliyor} data-olcu="form">
+    <Alan ad="adSoyad" etiket={t.adSoyad} hata={t.hatalar.adSoyad} autocomplete="name" required />
+    <div class="ikili">
+      <Alan ad="telefon" tur="tel" etiket={t.telefon} ipucu={t.telefonIpucu} hata={t.hatalar.telefon} autocomplete="tel" inputmode="tel" required />
+      <Alan ad="eposta" tur="email" etiket={t.eposta} hata={t.hatalar.eposta} autocomplete="email" required />
+    </div>
+    <div class="ikili">
+      <Alan ad="hizmet" tur="select" etiket={t.hizmet} hata={t.hatalar.hizmet} secenekler={t.hizmetler} bosSecenek={t.hizmetSec} required />
+      <Alan ad="tarih" tur="date" etiket={t.tarih} hata={t.hatalar.tarih} required />
+    </div>
+    <Alan ad="mesaj" tur="textarea" etiket={t.mesaj} ipucu={t.mesajNotu} maxlength="500" />
+    <Alan ad="onay" tur="checkbox" etiket={t.onay} hata={t.hatalar.onay} required />
+    <p class="gonderim-hatasi" role="alert" data-gonderim-hatasi data-mesaj={t.gonderimHatasi}></p>
+    <Buton type="submit" data-gonder>{t.gonder}</Buton>
+  </form>
+
+  <div class="basari" data-basari tabindex="-1" role="status" hidden>
+    <Ikon ad="onay" />
+    <h2>{t.basariBaslik}</h2>
+    <p>{gonderimAdresi ? t.basariMetin : t.ogrenciNotu}</p>
+    <Buton tur="ikincil" type="button" data-yeni>{t.yeniTalep}</Buton>
+  </div>
+</div>
+<style>
+  form { display: grid; gap: var(--b-24); }
+  .ikili { display: grid; gap: var(--b-24); align-items: start; }
+  form > :global(.buton) { width: 100%; }
+  .gonderim-hatasi { color: var(--hata); font-weight: var(--kalin); }
+  .gonderim-hatasi:empty { display: none; }
+  .basari:not([hidden]) {
+    display: grid;
+    justify-items: start;
+    gap: var(--b-16);
+    padding: var(--b-32);
+    border: var(--cizgi) solid var(--basari);
+    border-radius: var(--kose-kart);
+  }
+  .basari > :global(svg) { color: var(--basari); }
+  .basari h2 { color: var(--basari); }
+  .basari:focus { outline: none; }
+  @media (min-width: 768px) {
+    .ikili { grid-template-columns: 1fr 1fr; }
+    form > :global(.buton) { width: auto; justify-self: start; }
+  }
+</style>
+<script>
+  import '../betikler/form.js';
+</script>

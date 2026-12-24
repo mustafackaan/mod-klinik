@@ -1,14 +1,42 @@
 ---
 import Temel from '../layouts/Temel.astro';
-import RandevuBandi from '../components/RandevuBandi.astro';
+import Ikon from '../components/Ikon.astro';
+import RandevuFormu from '../components/RandevuFormu.astro';
 import { metinler } from '../i18n/index.js';
+import { ILETISIM } from '../config/site.js';
 const { dil } = Astro.props;
-const t = metinler(dil).randevu;
+const { randevu: t, iletisim } = metinler(dil);
 ---
 <Temel dil={dil} sayfa="randevu">
-  <section class="kapsayici bolum">
-    <h1>{t.baslik}</h1>
-    <p class="ikincil">{t.aciklama}</p>
-  </section>
-  <RandevuBandi dil={dil} />
+  <div class="kapsayici grid sayfa">
+    <section class="form-bolumu" aria-labelledby="form-baslik" data-olcu="form bolumu">
+      <h1 id="form-baslik">{t.baslik}</h1>
+      <p class="ikincil aciklama">{t.aciklama}</p>
+      <RandevuFormu dil={dil} />
+    </section>
+
+    <section class="bilgi" id="iletisim" aria-labelledby="iletisim-baslik" data-olcu="iletisim kutusu">
+      <h2 id="iletisim-baslik">{iletisim.baslik}</h2>
+      <dl>
+        <div><dt><Ikon ad="konum" />{iletisim.adresBaslik}</dt><dd>{iletisim.adres}</dd></div>
+        <div><dt><Ikon ad="telefon" />{iletisim.telefonBaslik}</dt><dd><a href={ILETISIM.telefonLink}>{ILETISIM.telefon}</a></dd></div>
+        <div><dt><Ikon ad="eposta" />{iletisim.epostaBaslik}</dt><dd><a href={`mailto:${ILETISIM.eposta}`}>{ILETISIM.eposta}</a></dd></div>
+        <div><dt><Ikon ad="saat" />{iletisim.saatBaslik}</dt>{iletisim.saatler.map((s) => <dd>{s}</dd>)}</div>
+      </dl>
+    </section>
+  </div>
 </Temel>
+<style>
+  .sayfa { padding-block: var(--b-48) var(--bolum); row-gap: var(--b-64); align-items: start; }
+  .aciklama { margin-block: var(--b-16) var(--b-32); }
+  .bilgi { padding: var(--b-24); border-radius: var(--kose-kart); background: var(--acik-gri); }
+  dl { display: grid; gap: var(--b-24); margin-top: var(--b-24); }
+  dt { display: flex; align-items: center; gap: var(--b-16); font-weight: var(--kalin); }
+  dd { padding-left: calc(var(--ikon) + var(--b-16)); color: var(--ikincil-metin); }
+  dd a { display: inline-flex; align-items: center; min-height: var(--dokunma); }
+  @media (min-width: 1200px) {
+    .sayfa { padding-top: var(--b-64); }
+    .form-bolumu { grid-column: 1 / span 7; }
+    .bilgi { grid-column: 9 / -1; padding: var(--b-32); }
+  }
+</style>

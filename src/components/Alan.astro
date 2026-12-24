@@ -1,0 +1,76 @@
+---
+import Ikon from './Ikon.astro';
+// Tek bir form satırı: etiket, alan, ipucu ve hata. tur: input türü, "select" veya "textarea".
+const { ad, etiket, tur = 'text', ipucu, hata, secenekler, bosSecenek, ...kalan } = Astro.props;
+const aciklayan = [ipucu && `${ad}-ipucu`, hata && `${ad}-hata`].filter(Boolean).join(' ') || undefined;
+const ortak = { id: ad, name: ad, 'aria-describedby': aciklayan, 'data-olcu': 'form alani', ...kalan };
+---
+<div class:list={['alan', { onay: tur === 'checkbox' }]}>
+  {tur === 'checkbox' ? (
+    <label for={ad}><input type="checkbox" {...ortak} data-olcu="onay kutusu" /><span>{etiket}</span></label>
+  ) : (
+    <label for={ad} data-olcu="etiket">{etiket}</label>
+  )}
+  {tur === 'select' && (
+    <div class="secim">
+      <select {...ortak}>
+        <option value="">{bosSecenek}</option>
+        {secenekler.map((s) => <option>{s}</option>)}
+      </select>
+      <Ikon ad="asagi" />
+    </div>
+  )}
+  {tur === 'textarea' && <textarea rows="4" {...ortak} />}
+  {!['checkbox', 'select', 'textarea'].includes(tur) && <input type={tur} {...ortak} />}
+  {ipucu && <p class="ipucu" id={`${ad}-ipucu`} data-olcu="ipucu">{ipucu}</p>}
+  {hata && <p class="hata" id={`${ad}-hata`} data-mesaj={hata} hidden><Ikon ad="uyari" /><span></span></p>}
+</div>
+<style>
+  label { display: block; margin-bottom: var(--b-8); font: var(--kucuk); font-weight: var(--kalin); }
+  input:not([type='checkbox']), select, textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--buton-y);
+    padding: var(--b-8) var(--b-16);
+    border: var(--cizgi) solid var(--alan-kenari);
+    border-radius: var(--kose-kucuk);
+    background: var(--beyaz);
+    appearance: none;
+    transition: border-color var(--sure);
+  }
+  textarea { padding-block: var(--b-16); resize: vertical; }
+  :is(input, select, textarea):hover { border-color: var(--lacivert); }
+  .secim { position: relative; }
+  select { padding-right: var(--b-48); cursor: pointer; }
+  .secim :global(svg) {
+    position: absolute;
+    top: 50%;
+    right: var(--b-16);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .ipucu { margin-top: var(--b-8); color: var(--ikincil-metin); font: var(--kucuk); }
+  .hata:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--b-8);
+    margin-top: var(--b-8);
+    color: var(--hata);
+    font: var(--kucuk);
+  }
+  [aria-invalid='true']:is(input, select, textarea) {
+    border-color: var(--hata);
+    outline-color: var(--hata);
+    box-shadow: inset 0 0 0 var(--cizgi) var(--hata);
+  }
+  .onay label {
+    display: flex;
+    align-items: center;
+    gap: var(--b-16);
+    min-height: var(--dokunma);
+    margin: 0;
+    font: var(--govde);
+    cursor: pointer;
+  }
+  input[type='checkbox'] { flex: none; width: var(--ikon); height: var(--ikon); margin: 0; cursor: pointer; }
+</style>
