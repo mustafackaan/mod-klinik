@@ -1,0 +1,10 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { metinler } from '../i18n/index.js';
+const { dil, sayfa } = Astro.props;
+---
+<a class="atla" href={`#icerik-${dil}`}>{metinler(dil).ortak.icerigeGec}</a>
+<Header dil={dil} sayfa={sayfa} />
+<main id={`icerik-${dil}`} tabindex="-1"><slot /></main>
+<Footer dil={dil} />

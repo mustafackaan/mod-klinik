@@ -4,8 +4,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import latin from '../fonts/manrope-latin.woff2?url';
 import latinExt from '../fonts/manrope-latin-ext.woff2?url';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import Govde from './Govde.astro';
 import { metinler } from '../i18n/index.js';
 // dil: 'tr' | 'en'. sayfa: config/site.js içindeki sayfa anahtarı.
 const { dil, sayfa } = Astro.props;
@@ -25,9 +24,6 @@ const { baslik, aciklama } = t.seo[sayfa];
     <slot name="head" />
   </head>
   <body>
-    <a class="atla" href="#icerik">{t.ortak.icerigeGec}</a>
-    <Header dil={dil} sayfa={sayfa} />
-    <main id="icerik" tabindex="-1"><slot /></main>
-    <Footer dil={dil} />
+    {sayfa === 'bulunamadi' ? <slot /> : <Govde dil={dil} sayfa={sayfa}><slot /></Govde>}
   </body>
 </html>

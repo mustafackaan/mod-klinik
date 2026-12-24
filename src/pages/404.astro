@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import sembol from '../assets/sembol-kirpik.png';
+import Buton from '../components/Buton.astro';
+import Govde from '../layouts/Govde.astro';
+import Temel from '../layouts/Temel.astro';
+import { metinler } from '../i18n/index.js';
+import { DILLER, SAYFALAR } from '../config/site.js';
+// Sunucular tek bir 404.html verir. İki dil de içinde durur; adres /en/ ile başlıyorsa İngilizcesi görünür.
+const enBaslik = metinler('en').seo.bulunamadi.baslik;
+---
+<Temel dil="tr" sayfa="bulunamadi">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ enBaslik }}>
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = 'en';
+        document.title = enBaslik;
+      }
+    </script>
+  </Fragment>
+  {DILLER.map((dil) => {
+    const t = metinler(dil).bulunamadi;
+    return (
+      <div class="surum" data-surum={dil}>
+        <Govde dil={dil}>
+          <section class="kapsayici bolum" data-olcu="bulunamadi">
+            <Image src={sembol} alt="" width={120} height={120} densities={[1, 2]} format="webp" loading="eager" />
+            <h1>{t.baslik}</h1>
+            <p class="ikincil">{t.metin}</p>
+            <Buton href={SAYFALAR.anasayfa[dil]}>{t.buton}</Buton>
+          </section>
+        </Govde>
+      </div>
+    );
+  })}
+</Temel>
+<style>
+  h1 { margin-top: var(--b-32); }
+  p { max-width: var(--satir-olcusu); margin-block: var(--b-16) var(--b-32); }
+  :global(html[lang='tr']) [data-surum='en'],
+  :global(html[lang='en']) [data-surum='tr'] { display: none; }
+</style>
