@@ -13,7 +13,7 @@ const menuId = `menu-${dil}`;
 <header class="header" data-header data-olcu="header">
   <div class="kapsayici ic">
     <Logo dil={dil} />
-    <nav id={menuId} aria-label={t.menuAdi} data-menu>
+    <nav id={menuId} aria-label={t.menuAdi} data-menu data-olcu="menu paneli">
       <ul>
         {Object.entries(SAYFALAR).map(([anahtar, adres]) => (
           <li><a href={adres[dil]} aria-current={anahtar === sayfa ? 'page' : undefined} data-olcu="menu baglantisi">{t.menu[anahtar]}</a></li>

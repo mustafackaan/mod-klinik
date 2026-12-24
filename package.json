@@ -12,7 +12,8 @@
     "test:form": "node araclar/form-testi.mjs",
     "paylasim": "node araclar/paylasim.mjs",
     "test:site": "node araclar/site-testi.mjs",
-    "lighthouse": "node araclar/lighthouse.mjs"
+    "lighthouse": "node araclar/lighthouse.mjs",
+    "cikti": "node araclar/cikti.mjs"
   },
   "dependencies": {
     "astro": "^6.4.8",
