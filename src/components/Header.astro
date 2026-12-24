@@ -93,6 +93,12 @@ const menuId = `menu-${dil}`;
     }
   }
 
+  /* Çok dar telefon: her şey tek satırda kalsın */
+  @media (max-width: 359.98px) {
+    :global(.js) .ic { column-gap: 0; }
+    .ic :global(.dil summary) { padding-inline: var(--b-8); }
+  }
+
   @media (min-width: 1200px) {
     .ic { column-gap: var(--b-32); }
     nav { order: 0; width: auto; padding: 0; }

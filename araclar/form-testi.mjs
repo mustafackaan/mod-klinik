@@ -55,6 +55,7 @@ try {
   await s.$eval('#tarih', (t) => { t.value = '2999-01-01'; });
   await gonder(s);
   assert.match(await s.$eval('[data-basari]', (b) => (b.hidden ? '' : b.textContent)), /hiçbir yere gönderilmedi/);
+  assert.equal(await s.$eval('[data-form]', (f) => f.checkVisibility()), false);
   assert.equal(istekler.length, 0);
   console.log('tamam: adres boşken veri gitmedi, öğrenci notu göründü');
   await s.close();

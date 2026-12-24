@@ -51,6 +51,7 @@ function incele() {
     atlama: basliklar.some((b, i) => i && b > basliklar[i - 1] + 1),
     altsiz: [...document.images].filter((i) => !i.hasAttribute('alt') || !i.getAttribute('width') || !i.getAttribute('height')).length,
     tekrar: idler.filter((id, i) => idler.indexOf(id) !== i),
+    headerY: Math.max(...[...document.querySelectorAll('[data-header]')].map((h) => h.offsetHeight)),
     dil: document.documentElement.lang,
     baslik: document.title,
     aciklama: document.querySelector('meta[name=description]')?.content,
@@ -76,6 +77,7 @@ for (const adres of adresler) {
     enDusuk = Math.min(enDusuk, r.enDusuk);
     kontrol(r.yatay <= 0, `${yer} yatay taşma ${r.yatay}px`);
     kontrol(r.h1 === 1 && !r.atlama, `${yer} başlık sırası bozuk (h1: ${r.h1})`);
+    kontrol(r.headerY <= 89, `${yer} header satır atladı (${r.headerY}px)`);
     kontrol(!r.altsiz, `${yer} alt/ölçüsüz görsel`);
     kontrol(!r.tekrar.length, `${yer} tekrar eden id: ${r.tekrar}`);
     kontrol(r.dil === (adres.startsWith('/en/') ? 'en' : 'tr'), `${yer} lang yanlış`);
