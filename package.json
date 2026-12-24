@@ -10,7 +10,8 @@
     "sembol-png": "node araclar/sembol-png.mjs",
     "test": "node --test testler/*.test.js",
     "test:form": "node araclar/form-testi.mjs",
-    "paylasim": "node araclar/paylasim.mjs"
+    "paylasim": "node araclar/paylasim.mjs",
+    "test:site": "node araclar/site-testi.mjs"
   },
   "dependencies": {
     "astro": "^6.4.8",
@@ -19,5 +20,8 @@
   "devDependencies": {
     "puppeteer-core": "^26.3.0",
     "sharp": "^0.34.5"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
