@@ -16,7 +16,22 @@ import '../styles/base.css';
     <main id="sahne" aria-label="Nabız atan 3D sembol: lacivert artı ve sarı nabız çizgisi"></main>
     <div class="alt"><button id="indir" type="button">PNG indir (2000×2000)</button></div>
     <script>
-      import '../sembol.js';
+      import { sembolKur } from '../sembol.js';
+
+      const sembol = sembolKur(document.getElementById('sahne'));
+      const az = matchMedia('(prefers-reduced-motion: reduce)');
+      const uygula = () => (az.matches ? sembol.sabitle() : sembol.baslat());
+      az.addEventListener('change', uygula);
+      uygula();
+
+      document.getElementById('indir').addEventListener('click', async () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(await sembol.pngAl());
+        a.download = 'sembol-2000.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        uygula();
+      });
     </script>
     <style>
       body { display: grid; grid-template-rows: 1fr auto; height: 100vh; background: var(--acik-gri); }
