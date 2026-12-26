@@ -2,7 +2,7 @@
 
 Randevu, ön değerlendirme ve sonuç bilgilendirmesini kolaylaştıran kurgusal bir akıllı kliniğin iki dilli (TR/EN) web sitesi. Akdeniz Üniversitesi Web Tasarımının Temelleri dersi final projesidir.
 
-**Canlı site:** _yayınlanınca buraya eklenecek_
+**Canlı site:** https://mod-klinik.vercel.app
 
 ## Teknolojiler
 
