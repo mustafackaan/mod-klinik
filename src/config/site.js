@@ -1,7 +1,7 @@
 // Sitenin tek ayar dosyası. İsim, adres ve iletişim bilgisi yalnızca buradan gelir.
 
 // Yayın adresi belli olunca sadece bu satırı değiştir (sonunda / olmasın):
-export const SITE_URL = 'https://mod-klinik.example.com';
+export const SITE_URL = 'https://mod-klinik.vercel.app';
 
 export const ISIM = { tr: 'MOD Klinik', en: 'MOD Clinic' };
 
