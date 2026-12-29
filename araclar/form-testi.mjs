@@ -10,12 +10,19 @@ const derle = (adres) => execSync('npx astro build', { env: { ...process.env, PU
 const gorunenHatalar = (s) => s.$$eval('.hata:not([hidden])', (h) => h.map((x) => x.id));
 const odaktaki = (s) => s.evaluate(() => document.activeElement.id);
 
+// Takvimi açar ve ilk boş günü seçer, bu ayda boş gün yoksa sonraki aya geçer
+async function gunSec(s) {
+  await s.click('#tarih');
+  if (!(await s.$('[data-durum="bos"]'))) await s.click('[data-ay="1"]');
+  await s.click('[data-durum="bos"]');
+}
+
 async function doldur(s) {
   await s.type('#adSoyad', 'Işıl Örnek');
   await s.type('#telefon', '0500 000 00 00');
   await s.type('#eposta', 'ad@example.com');
   await s.select('#hizmet', 'Akıllı Check-up');
-  await s.$eval('#tarih', (t) => { t.value = '2999-01-01'; });
+  await gunSec(s);
   await s.click('#onay');
 }
 
@@ -39,20 +46,27 @@ try {
   assert.equal(await odaktaki(s), 'adSoyad');
   console.log('tamam: boş form 6 hata gösterdi, odak ilk alana gitti');
 
+  await s.click('#tarih');
+  if (!(await s.$('[data-durum="dolu"]'))) await s.click('[data-ay="1"]');
+  await s.click('[data-durum="dolu"]');
+  assert.equal(await s.$eval('#tarih', (t) => t.value), '');
+  await s.keyboard.press('Escape');
+  assert.equal(await s.$eval('[data-panel]', (p) => p.hidden), true);
+  console.log('tamam: dolu gün seçilemedi, takvim Esc ile kapandı');
+
   await doldur(s);
-  await s.$eval('#tarih', (t) => { t.value = '2000-01-01'; });
+  await s.$eval('#tarih', (t) => { t.dataset.iso = '2000-01-01'; });
   await s.$eval('#eposta', (t) => { t.value = 'yanlis'; });
   await gonder(s);
   assert.deepEqual(await gorunenHatalar(s), ['eposta-hata', 'tarih-hata']);
   assert.equal(await odaktaki(s), 'eposta');
   assert.match(await s.$eval('#eposta', (e) => e.getAttribute('aria-describedby')), /eposta-hata/);
-  assert.match(await s.$eval('#tarih', (t) => t.min), /^\d{4}-\d{2}-\d{2}$/);
   console.log('tamam: geçmiş tarih ve bozuk e-posta reddedildi');
 
   await s.$eval('#eposta', (t) => { t.value = ''; });
   await s.type('#eposta', 'ad@example.com');
   assert.deepEqual(await gorunenHatalar(s), ['tarih-hata']);
-  await s.$eval('#tarih', (t) => { t.value = '2999-01-01'; });
+  await gunSec(s);
   await gonder(s);
   assert.match(await s.$eval('[data-basari]', (b) => (b.hidden ? '' : b.textContent)), /hiçbir yere gönderilmedi/);
   assert.equal(await s.$eval('[data-form]', (f) => f.checkVisibility()), false);
