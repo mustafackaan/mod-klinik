@@ -1,0 +1,89 @@
+---
+import Ikon from './Ikon.astro';
+// Tarih alanı ve açılan takvim. JavaScript kapalıysa tarayıcının kendi tarih alanı kalır.
+const { ad, metin, etiket, hata, dil } = Astro.props;
+---
+<div class="alan takvim" data-takvim data-dil={dil === 'tr' ? 'tr-TR' : 'en-GB'} data-dolu={metin.dolu} data-kapali={metin.kapali}>
+  <label for={ad} data-olcu="etiket">{etiket}</label>
+  <div class="kutu">
+    <input type="date" id={ad} name={ad} required aria-describedby={`${ad}-hata`} data-yer={metin.sec} data-olcu="form alani" />
+    <Ikon ad="takvim" />
+  </div>
+  <p class="hata" id={`${ad}-hata`} data-mesaj={hata} hidden><Ikon ad="uyari" /><span></span></p>
+  <div class="panel" role="dialog" aria-label={metin.baslik} data-panel hidden>
+    <div class="ust">
+      <button type="button" class="ok geri" aria-label={metin.onceki} data-ay="-1"><Ikon ad="ok" /></button>
+      <strong aria-live="polite" data-ay-adi></strong>
+      <button type="button" class="ok" aria-label={metin.sonraki} data-ay="1"><Ikon ad="ok" /></button>
+    </div>
+    <table>
+      <thead><tr data-gunler></tr></thead>
+      <tbody data-aylik></tbody>
+    </table>
+    <p class="not">{metin.not}</p>
+  </div>
+</div>
+<style>
+  .takvim { position: relative; }
+  label { display: block; margin-bottom: var(--b-8); font: var(--kucuk); font-weight: var(--kalin); }
+  .kutu { position: relative; }
+  input {
+    display: block;
+    width: 100%;
+    min-height: var(--buton-y);
+    padding: var(--b-8) var(--b-48) var(--b-8) var(--b-16);
+    border: var(--cizgi) solid var(--alan-kenari);
+    border-radius: var(--kose-kucuk);
+    background: var(--beyaz);
+    appearance: none;
+    cursor: pointer;
+    transition: border-color var(--sure);
+  }
+  input:hover { border-color: var(--lacivert); }
+  input::placeholder { color: var(--lacivert); opacity: 1; }
+  input::-webkit-calendar-picker-indicator { opacity: 0; }
+  input[aria-invalid='true'] { border-color: var(--hata); box-shadow: inset 0 0 0 var(--cizgi) var(--hata); }
+  .kutu > :global(svg) { position: absolute; top: 50%; right: var(--b-16); transform: translateY(-50%); pointer-events: none; }
+  .hata:not([hidden]) { display: flex; align-items: center; gap: var(--b-8); margin-top: var(--b-8); color: var(--hata); font: var(--kucuk); }
+  .panel {
+    position: absolute;
+    top: calc(100% + var(--b-8));
+    right: 0;
+    z-index: 2;
+    width: min(100%, 360px);
+    min-width: min(333px, 100%);
+    padding: var(--b-8);
+    border: var(--cizgi) solid var(--ince-cizgi);
+    border-radius: var(--kose-kart);
+    background: var(--beyaz);
+    box-shadow: var(--golge);
+  }
+  .ust { display: flex; align-items: center; justify-content: space-between; }
+  .ok { display: grid; place-items: center; width: var(--dokunma); height: var(--dokunma); padding: 0; border: 0; border-radius: var(--kose-kucuk); background: none; cursor: pointer; }
+  .ok:hover:not(:disabled) { background: var(--acik-gri); }
+  .ok:disabled { opacity: 0.35; cursor: default; }
+  .geri :global(svg) { transform: rotate(180deg); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+  .panel :global(th) { padding-block: var(--b-8); color: var(--ikincil-metin); font: var(--kucuk); }
+  .panel :global(td) { padding: 0; }
+  .panel :global(td button) {
+    width: 100%;
+    height: var(--dokunma);
+    padding: 0;
+    border: 0;
+    border-radius: var(--kose-kucuk);
+    background: none;
+    color: inherit;
+    font: var(--kucuk);
+    font-weight: var(--kalin);
+    cursor: pointer;
+  }
+  .panel :global(td button:hover:not([aria-disabled])) { background: var(--acik-gri); }
+  .panel :global(td button[aria-disabled]) { color: var(--alan-kenari); font-weight: 400; cursor: not-allowed; }
+  .panel :global(td button[data-durum='dolu']) { background: var(--acik-gri); text-decoration: line-through; }
+  .panel :global(td button[aria-pressed='true']) { background: var(--sari); }
+  .not { padding: var(--b-8); color: var(--ikincil-metin); font: var(--kucuk); }
+</style>
+<script>
+  import '../betikler/takvim.js';
+</script>

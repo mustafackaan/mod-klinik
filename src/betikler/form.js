@@ -1,5 +1,5 @@
 // Randevu formu: doğrulama, gönderme, sonuç.
-import { bugun, gecerliMi } from './dogrulama.js';
+import { gecerliMi } from './dogrulama.js';
 
 document.querySelectorAll('[data-form-kutusu]').forEach((kutu) => {
   const form = kutu.querySelector('[data-form]');
@@ -10,13 +10,11 @@ document.querySelectorAll('[data-form-kutusu]').forEach((kutu) => {
   const alanlar = [...form.elements].filter((a) => a.name);
 
   form.noValidate = true; // tarayıcının kendi balonları yerine alan altı mesajlar
-  const tarih = form.elements.tarih;
-  tarih.min = bugun();
 
   function denetle(alan) {
     const hata = document.getElementById(`${alan.name}-hata`);
     if (!hata) return true;
-    const gecerli = gecerliMi(alan.name, alan.type === 'checkbox' ? alan.checked : alan.value);
+    const gecerli = gecerliMi(alan.name, alan.type === 'checkbox' ? alan.checked : alan.dataset.iso ?? alan.value);
     alan.toggleAttribute('aria-invalid', false);
     if (!gecerli) alan.setAttribute('aria-invalid', 'true');
     hata.hidden = gecerli;

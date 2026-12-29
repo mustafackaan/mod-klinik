@@ -2,6 +2,7 @@
 import Alan from './Alan.astro';
 import Buton from './Buton.astro';
 import Ikon from './Ikon.astro';
+import Takvim from './Takvim.astro';
 import { metinler } from '../i18n/index.js';
 const { dil } = Astro.props;
 const t = metinler(dil).randevu.form;
@@ -18,7 +19,7 @@ const gonderimAdresi = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
     </div>
     <div class="ikili">
       <Alan ad="hizmet" tur="select" etiket={t.hizmet} hata={t.hatalar.hizmet} secenekler={t.hizmetler} bosSecenek={t.hizmetSec} required />
-      <Alan ad="tarih" tur="date" etiket={t.tarih} hata={t.hatalar.tarih} required />
+      <Takvim ad="tarih" etiket={t.tarih} hata={t.hatalar.tarih} metin={t.takvim} dil={dil} />
     </div>
     <Alan ad="mesaj" tur="textarea" etiket={t.mesaj} ipucu={t.mesajNotu} maxlength="500" />
     <Alan ad="onay" tur="checkbox" etiket={t.onay} hata={t.hatalar.onay} required />

@@ -1,15 +1,14 @@
+import { gunDurumu, isoYap } from '../config/takvim.js';
+
 // Formun kuralları. Tarayıcıdan bağımsız olduğu için testler/dogrulama.test.js ile denenir.
-export function bugun(simdi = new Date()) {
-  const iki = (n) => String(n).padStart(2, '0');
-  return `${simdi.getFullYear()}-${iki(simdi.getMonth() + 1)}-${iki(simdi.getDate())}`;
-}
+export const bugun = (simdi = new Date()) => isoYap(simdi);
 
 const kurallar = {
   adSoyad: (d) => d.trim().split(/\s+/).length >= 2,
   telefon: (d) => /^[\d\s()+-]+$/.test(d) && /^\d{10,15}$/.test(d.replace(/\D/g, '')),
   eposta: (d) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.trim()),
   hizmet: (d) => d !== '',
-  tarih: (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= bugun(),
+  tarih: (d) => gunDurumu(d) === 'bos',
   onay: (d) => d === true,
 };
 
