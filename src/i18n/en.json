@@ -82,7 +82,7 @@
     }
   },
   "randevu": {
-    "baslik": "Request an appointment",
+    "baslik": "Request an appointment.",
     "aciklama": "Fill in the form and we’ll call you to agree on a time.",
     "form": {
       "adSoyad": "Full name",
@@ -90,9 +90,18 @@
       "telefonIpucu": "Example: 0500 000 00 00",
       "eposta": "Email",
       "hizmet": "Service",
-      "hizmetSec": "Choose a service",
+      "hizmetSec": "Choose a service:",
       "hizmetler": ["Smart Check-up", "Doctor’s appointment", "Results review", "General question"],
       "tarih": "Preferred date",
+      "takvim": {
+        "sec": "Pick a day",
+        "baslik": "Appointment calendar",
+        "onceki": "Previous month",
+        "sonraki": "Next month",
+        "dolu": "fully booked",
+        "kapali": "unavailable",
+        "not": "Crossed-out days are fully booked. We are closed on Sundays and public holidays."
+      },
       "mesaj": "Message (optional)",
       "mesajNotu": "Please don’t include any health information.",
       "onay": "I agree to my details being used for this appointment request.",
@@ -103,7 +112,7 @@
         "telefon": "Enter a phone number with at least 10 digits.",
         "eposta": "Enter a valid email. Example: name@example.com",
         "hizmet": "Choose a service from the list.",
-        "tarih": "Choose today or a later date.",
+        "tarih": "Choose an available day from the calendar.",
         "onay": "Tick this box to continue."
       },
       "basariBaslik": "We’ve got your request",
@@ -114,12 +123,12 @@
     }
   },
   "iletisim": {
-    "baslik": "Get in touch",
-    "adresBaslik": "Address",
+    "baslik": "Get in touch:",
+    "adresBaslik": "Address:",
     "adres": "0 Example Street, Sample District, Exampleville",
-    "telefonBaslik": "Phone",
-    "epostaBaslik": "Email",
-    "saatBaslik": "Opening hours",
+    "telefonBaslik": "Phone:",
+    "epostaBaslik": "Email:",
+    "saatBaslik": "Opening hours:",
     "saatler": ["Monday - Friday: 8 am - 8 pm", "Saturday: 9 am - 2 pm", "Sunday: Closed"]
   },
   "bant": {
